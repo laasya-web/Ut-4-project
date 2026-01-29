@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Perspectives – Equality & Inclusion</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1225;
+  --card:#171a3a;
+  --accent:#6ae3ff;
+  --accent2:#ff7ad9;
+  --highlight:#ffd700;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#0f1225,#1b1f4a);
+  color:white;
+  min-height:100vh;
+  line-height:1.6;
+}
+header{
+  text-align:center;
+  padding:50px 20px;
+  position:relative;
+}
+header h1{
+  font-size:3rem;
+  margin-bottom:10px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  color:transparent;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+header p{
+  opacity:.85;
+  font-size:1.2rem;
+}
+@keyframes glow{
+  0%{text-shadow:0 0 10px var(--accent);}
+  50%{text-shadow:0 0 30px var(--accent2);}
+  100%{text-shadow:0 0 10px var(--accent);}
+}
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:25px;
+}
+.card{
+  background:var(--card);
+  border-radius:25px;
+  padding:30px;
+  box-shadow:0 15px 40px rgba(0,0,0,.5);
+  transition:all .3s ease;
+  position:relative;
+  overflow:hidden;
+}
+.card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 25px 60px rgba(0,0,0,.7);
+}
+.card h2{
+  font-size:2rem;
+  color:var(--accent);
+  margin-bottom:15px;
+}
+.card h3{
+  color:var(--accent2);
+  margin-bottom:10px;
+}
+.card p{
+  font-size:1rem;
+  margin-bottom:12px;
+}
+.card ul{
+  padding-left:20px;
+  margin-bottom:12px;
+}
+.card li{
+  margin-bottom:6px;
+}
+.card img{
+  max-width:100%;
+  border-radius:15px;
+  margin-top:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,.4);
+  transition:transform .3s ease;
+}
+.card img:hover{
+  transform:scale(1.05);
+}
+.highlight{
+  background:var(--highlight);
+  color:#000;
+  padding:10px 15px;
+  border-radius:15px;
+  display:inline-block;
+  margin-top:10px;
+  font-weight:700;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+}
+footer{
+  text-align:center;
+  padding:20px;
+  opacity:.6;
+  font-size:.85rem;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>🌐 Global Perspectives – Equality & Inclusion</h1>
+<p>Explore inspiring case studies showing how the world can become more fair and inclusive!</p>
+</header>
+<main>
+
+<!-- Case Study 1 -->
+<div class="card">
+<h2>📖 Case Study 1: Girls’ Education in India</h2>
+<p>In many parts of India, millions of girls cannot go to school due to poverty, distance, or social norms. Programs like <strong>Beti Bachao Beti Padhao</strong> and digital classrooms have helped many girls attend school and access quality education.</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/School_girls_in_India.jpg" alt="Girls Education India">
+<p>Simple support like scholarships, free books, and safe transport has transformed communities. 💡</p>
+<div class="highlight">Key Takeaway: Small changes can make education accessible to all!</div>
+</div>
+
+<!-- Case Study 2 -->
+<div class="card">
+<h2>📖 Case Study 2: Khan Academy – Free Education for Everyone</h2>
+<p>Khan Academy provides <strong>free lessons in math, science, and more</strong> for anyone with an internet connection. Millions of students globally can learn at their own pace, breaking barriers of income or location.</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Khan_Academy_logo.png" alt="Khan Academy Logo">
+<p>Interactive exercises and lessons in multiple languages empower both girls and boys equally to explore STEM and other subjects. 🌍</p>
+<div class="highlight">Key Takeaway: Technology removes barriers to equal education worldwide!</div>
+</div>
+
+<!-- Case Study 3 -->
+<div class="card">
+<h2>📖 Case Study 3: Inclusive Schools – Finland Example</h2>
+<p>Finland’s schools focus on <strong>inclusive education</strong>. Students of different abilities learn together with tailored support. Teachers receive special training to help everyone succeed.</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Students_with_laptop.jpg" alt="Inclusive School">
+<p>By promoting equality in classrooms, Finland ensures that every student, regardless of background or ability, has the chance to excel. 🎓</p>
+<div class="highlight">Key Takeaway: Inclusive classrooms improve learning for all students!</div>
+</div>
+
+<!-- Final Thoughts -->
+<div class="card">
+<h2>💡 Final Thoughts</h2>
+<p>Equality and inclusion are essential for a peaceful and prosperous society. From girls in rural schools to online learning platforms, small actions and innovative solutions can change the future for everyone.</p>
+<ul>
+<li>Encourage girls and marginalized children to go to school.</li>
+<li>Support inclusive workplaces and classrooms.</li>
+<li>Use technology responsibly to bridge gaps.</li>
+<li>Raise awareness about equal opportunities and rights.</li>
+</ul>
+<div class="highlight">Remember: Everyone can make a difference! 🌟</div>
+</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Subject Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  padding:60px 20px;
+  font-family:Arial, sans-serif;
+
+}
+
+/* 🔙 BACK BUTTON */
+#backBtn{
+  position:fixed;
+  top:20px;
+  left:20px;
+  padding:14px 22px;
+  font-size:16px;
+  font-weight:bold;
+  border:none;
+  border-radius:40px;
+  color:white;
+  background:linear-gradient(135deg,#1e88e5,#8e24aa);
+  box-shadow:0 10px 25px rgba(0,0,0,0.35);
+  cursor:pointer;
+  transition:0.3s;
+  z-index:9999;
+}
+
+#backBtn:hover{
+  transform:scale(1.08);
+}
+
+/* DEMO CONTENT */
+.content{
+  max-width:800px;
+  margin:auto;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔙 BACK BUTTON -->
+<button id="backBtn" onclick="goBack()">⬅ Back</button>
+
+
+
+<script>
+function goBack(){
+  window.history.back();
+}
+</script>
+
+</body>
+</html>
+
+
+</main>
+</body>
+</html>
+

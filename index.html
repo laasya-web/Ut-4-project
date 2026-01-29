@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLC – Equality & Inclusion Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1225;
+  --card:#171a3a;
+  --accent:#6ae3ff;
+  --accent2:#ff7ad9;
+  --gold:#ffd700;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#0f1225,#1b1f4a);
+  color:white;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+header{
+  text-align:center;
+  padding:50px 20px;
+  position:relative;
+}
+header h1{
+  font-size:3rem;
+  margin-bottom:10px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  color:transparent;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+header p{
+  opacity:.8;
+  font-size:1.1rem;
+}
+@keyframes glow{
+  0%{text-shadow:0 0 10px var(--accent);}
+  50%{text-shadow:0 0 30px var(--accent2);}
+  100%{text-shadow:0 0 10px var(--accent);}
+}
+main{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding:30px;
+  max-width:1200px;
+  margin:auto;
+}
+.card{
+  background:var(--card);
+  border-radius:25px;
+  padding:25px;
+  box-shadow:0 15px 40px rgba(0,0,0,.5);
+  text-align:center;
+  cursor:pointer;
+  transition:all .3s ease;
+  position:relative;
+  overflow:hidden;
+}
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 25px 60px rgba(0,0,0,.7);
+}
+.card h2{
+  font-size:1.5rem;
+  margin-bottom:10px;
+}
+.card p{
+  opacity:.7;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle at top left, rgba(106,227,255,.2), transparent 60%);
+  transform:rotate(45deg);
+  top:-50%;
+  left:-50%;
+  transition:all .5s ease;
+}
+.card:hover::before{
+  transform:rotate(0deg);
+}
+.card a{
+  color:var(--accent);
+  font-weight:600;
+  text-decoration:none;
+}
+footer{
+  text-align:center;
+  padding:20px;
+  opacity:.6;
+  font-size:.85rem;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌟 Unit 4 Project Equality & Inclusion</h1>
+  <p>Explore Science, Math, Global Perspectives & Fun Quiz/Game</p>
+</header>
+<main>
+  <div class="card" onclick="window.location.href='science.html'">
+    <h2>🧪 Science</h2>
+    <p>Discover research & ideas about Equality & Inclusion in the Future World.</p>
+    <a href="science.html">Go to Science</a>
+  </div>
+  <div class="card" onclick="window.location.href='math.html'">
+    <h2>📐 Mathematics</h2>
+    <p>Explore data, charts & problem-solving related to inclusion.</p>
+    <a href="math.html">Go to Math</a>
+  </div>
+  <div class="card" onclick="window.location.href='global.html'">
+    <h2>🌐 Global Perspectives</h2>
+    <p>Understand how global policies & cooperation shape an inclusive future.</p>
+    <a href="global.html">Go to GP</a>
+  </div>
+  <div class="card" onclick="window.location.href='quiz.html'">
+    <h2>🎮 Fun Quiz/Game</h2>
+    <p>Test your knowledge about Equality & Inclusion while playing a game!</p>
+    <a href="quiz.html">Play Game</a>
+  </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SLC – Global Perspectives</title>
+
+<style>
+body{
+
+h1{
+  text-align:center;
+  color:#0d47a1;
+}
+
+/* ⭐ RATING BOX */
+#ratingBox{
+  position:fixed;
+  top:180px;
+  right:30px;
+  width:280px;
+  background:linear-gradient(135deg,#42a5f5,#7e57c2);
+  color:white;
+  border-radius:18px;
+  padding:15px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+  cursor:grab;
+  z-index:999;
+}
+
+.star{
+  font-size:30px;
+  cursor:pointer;
+  color:rgba(255,255,255,0.4);
+}
+.star.selected{ color:gold; }
+
+button{
+  width:100%;
+  margin-top:8px;
+  padding:8px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+textarea{
+  width:100%;
+  border-radius:8px;
+  border:none;
+  padding:6px;
+  resize:none;
+}
+
+/* 📊 PUBLIC RATINGS */
+#ratingsList{
+  max-width:600px;
+  margin:50px auto;
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.ratingItem{
+  background:#f3e5f5;
+  padding:10px;
+  margin:10px 0;
+  border-radius:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.deleteBtn{
+  background:#e53935;
+  color:white;
+  border:none;
+  border-radius:8px;
+  padding:5px 10px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+
+
+<!-- ⭐ FLOATING RATING BOX -->
+<div id="ratingBox">
+  <h3 style="text-align:center">⭐ Rate This Project</h3>
+
+  <div style="text-align:center">
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+  </div>
+
+  <textarea id="comment" rows="2" placeholder="Comment (optional)"></textarea>
+
+  <button onclick="submitRating()">Submit Rating</button>
+</div>
+
+<!-- 📊 PUBLIC RATINGS -->
+<div id="ratingsList">
+  <h2>📊 Public Ratings</h2>
+  <div id="allRatings"></div>
+</div>
+
+<script>
+/* ⭐ STAR LOGIC */
+const stars=document.querySelectorAll(".star");
+let selectedRating=0;
+
+stars.forEach((star,i)=>{
+  star.onclick=()=>{
+    selectedRating=i+1;
+    stars.forEach((s,idx)=>s.classList.toggle("selected",idx<selectedRating));
+  }
+});
+
+/* 📦 STORAGE */
+function getRatings(){
+  return JSON.parse(localStorage.getItem("ratings")||"[]");
+}
+
+function saveRatings(ratings){
+  localStorage.setItem("ratings",JSON.stringify(ratings));
+}
+
+/* ➕ SUBMIT */
+function submitRating(){
+  if(selectedRating===0){
+    alert("Please select a rating");
+    return;
+  }
+  const comment=document.getElementById("comment").value;
+  const ratings=getRatings();
+
+  ratings.push({
+    stars:selectedRating,
+    comment:comment
+  });
+
+  saveRatings(ratings);
+  document.getElementById("comment").value="";
+  selectedRating=0;
+  stars.forEach(s=>s.classList.remove("selected"));
+  renderRatings();
+}
+
+/* 🗑️ DELETE (ADMIN) */
+function deleteRating(index){
+  const pass=prompt("Enter admin password:");
+  if(pass!=="laasya9"){
+    alert("Wrong password");
+    return;
+  }
+  const ratings=getRatings();
+  ratings.splice(index,1);
+  saveRatings(ratings);
+  renderRatings();
+}
+
+/* 📊 RENDER */
+function renderRatings(){
+  const box=document.getElementById("allRatings");
+  const ratings=getRatings();
+  box.innerHTML="";
+
+  if(ratings.length===0){
+    box.innerHTML="<p>No ratings yet</p>";
+    return;
+  }
+
+  ratings.forEach((r,i)=>{
+    const div=document.createElement("div");
+    div.className="ratingItem";
+    div.innerHTML=`
+      <span>${"⭐".repeat(r.stars)} ${r.comment||""}</span>
+      <button class="deleteBtn" onclick="deleteRating(${i})">Delete</button>
+    `;
+    box.appendChild(div);
+  });
+}
+
+/* 🔄 LOAD ON REFRESH */
+renderRatings();
+
+/* 🖱️ DRAGGING */
+let drag=false,ox,oy;
+const box=document.getElementById("ratingBox");
+
+box.onmousedown=e=>{
+  drag=true;
+  ox=e.clientX-box.offsetLeft;
+  oy=e.clientY-box.offsetTop;
+};
+
+document.onmousemove=e=>{
+  if(drag){
+    box.style.left=(e.clientX-ox)+"px";
+    box.style.top=(e.clientY-oy)+"px";
+    box.style.right="auto";
+  }
+};
+
+document.onmouseup=()=>drag=false;
+</script>
+
+
+
+</body>
+</html>
+
+</main>
+<footer>
+</footer>
+</body>
+</html>

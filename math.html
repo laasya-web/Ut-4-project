@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math – Equality & Inclusion</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{
+  --bg:#0f1225;
+  --card:#171a3a;
+  --accent:#6ae3ff;
+  --accent2:#ff7ad9;
+  --highlight:#ffd700;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#0f1225,#1b1f4a);
+  color:white;
+  min-height:100vh;
+  line-height:1.5;
+}
+header{
+  text-align:center;
+  padding:40px 20px;
+}
+header h1{
+  font-size:2.5rem;
+  margin-bottom:10px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  color:transparent;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+header p{
+  opacity:.85;
+  font-size:1.1rem;
+}
+@keyframes glow{
+  0%{text-shadow:0 0 10px var(--accent);}
+  50%{text-shadow:0 0 30px var(--accent2);}
+  100%{text-shadow:0 0 10px var(--accent);}
+}
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:25px;
+}
+.card{
+  background:var(--card);
+  border-radius:20px;
+  padding:25px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+  transition:all .3s ease;
+}
+.card:hover{
+  transform:translateY(-5px) scale(1.01);
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+}
+.card h2{
+  font-size:1.8rem;
+  color:var(--accent);
+  margin-bottom:15px;
+}
+.card p{
+  font-size:1rem;
+  margin-bottom:12px;
+}
+.card canvas{
+  margin-top:20px;
+  max-width:100%;
+}
+.highlight{
+  background:var(--highlight);
+  color:#000;
+  padding:8px 12px;
+  border-radius:12px;
+  display:inline-block;
+  margin-top:10px;
+  font-weight:700;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+}
+footer{
+  text-align:center;
+  padding:20px;
+  opacity:.6;
+  font-size:.85rem;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>📊 Math – Equality & Inclusion</h1>
+<p>Visualizing data on education, technology, and workplace equality.</p>
+</header>
+<main>
+
+<!-- Chart 1: School Enrollment -->
+<div class="card">
+<h2>📈 School Enrollment by Gender (India)</h2>
+<p>Percentage of boys vs girls enrolled in primary school (2016–2023).</p>
+<canvas id="enrollmentChart" height="250"></canvas>
+<div class="highlight">Key Insight: Girls’ enrollment has improved steadily! 🌟</div>
+</div>
+
+<!-- Chart 2: Online Learning Access -->
+<div class="card">
+<h2>🌐 Online Learning Access</h2>
+<p>Percentage of students with internet access in rural vs urban areas.</p>
+<canvas id="onlineChart" height="250"></canvas>
+<div class="highlight">Insight: Bridging the digital divide is crucial! 💻</div>
+</div>
+
+<!-- Chart 3: Workplace Gender Equality -->
+<div class="card">
+<h2>💼 Women in Leadership Roles (Global)</h2>
+<p>Growth of women in management positions (2019–2023).</p>
+<canvas id="workplaceChart" height="250"></canvas>
+<div class="highlight">Insight: Inclusion policies increase leadership opportunities for women! ✅</div>
+</div>
+
+<!-- Chart 4: Literacy Rate by Gender -->
+<div class="card">
+<h2>📊 Literacy Rate by Gender</h2>
+<p>Comparison of male vs female literacy rates in India (2010–2023).</p>
+<canvas id="literacyChart" height="250"></canvas>
+<div class="highlight">Insight: Gender gap in literacy is closing over time! 📚</div>
+</div>
+
+<!-- Chart 5: STEM Participation -->
+<div class="card">
+<h2>🔬 STEM Participation by Gender</h2>
+<p>Percentage of boys vs girls enrolled in STEM courses globally.</p>
+<canvas id="stemChart" height="250"></canvas>
+<div class="highlight">Insight: More girls are joining STEM every year! 🚀</div>
+</div>
+
+</main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Subject Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  padding:60px 20px;
+  font-family:Arial, sans-serif;
+
+}
+
+/* 🔙 BACK BUTTON */
+#backBtn{
+  position:fixed;
+  top:20px;
+  left:20px;
+  padding:14px 22px;
+  font-size:16px;
+  font-weight:bold;
+  border:none;
+  border-radius:40px;
+  color:white;
+  background:linear-gradient(135deg,#1e88e5,#8e24aa);
+  box-shadow:0 10px 25px rgba(0,0,0,0.35);
+  cursor:pointer;
+  transition:0.3s;
+  z-index:9999;
+}
+
+#backBtn:hover{
+  transform:scale(1.08);
+}
+
+/* DEMO CONTENT */
+.content{
+  max-width:800px;
+  margin:auto;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔙 BACK BUTTON -->
+<button id="backBtn" onclick="goBack()">⬅ Back</button>
+
+
+
+<script>
+function goBack(){
+  window.history.back();
+}
+</script>
+
+</body>
+</html>
+
+
+<script>
+// 1. School Enrollment
+new Chart(document.getElementById('enrollmentChart').getContext('2d'), {
+    type:'bar',
+    data:{
+        labels:['2016','2017','2018','2019','2020','2021','2022','2023'],
+        datasets:[
+            {label:'Boys', data:[95,96,97,97,98,98,98,99], backgroundColor:'#6ae3ff'},
+            {label:'Girls', data:[85,87,88,90,92,94,96,97], backgroundColor:'#ff7ad9'}
+        ]
+    },
+    options:{
+        responsive:true,
+        plugins:{legend:{position:'top'}},
+        scales:{
+            y:{beginAtZero:true,max:100,title:{display:true,text:'Enrollment (%)'}},
+            x:{title:{display:true,text:'Year'}}
+        }
+    }
+});
+
+// 2. Online Learning Access
+new Chart(document.getElementById('onlineChart').getContext('2d'),{
+    type:'pie',
+    data:{
+        labels:['Rural Students','Urban Students'],
+        datasets:[{
+            label:'Internet Access (%)',
+            data:[40,80],
+            backgroundColor:['#ff7ad9','#6ae3ff']
+        }]
+    },
+    options:{
+        responsive:true,
+        plugins:{legend:{position:'bottom', labels:{color:'white'}}}
+    }
+});
+
+// 3. Women in Leadership
+new Chart(document.getElementById('workplaceChart').getContext('2d'),{
+    type:'line',
+    data:{
+        labels:['2019','2020','2021','2022','2023'],
+        datasets:[{
+            label:'Women in Leadership (%)',
+            data:[20,25,30,35,40],
+            borderColor:'#ff7ad9',
+            backgroundColor:'#ff7ad9',
+            tension:0.3,
+            fill:false,
+            pointBackgroundColor:'#6ae3ff'
+        }]
+    },
+    options:{
+        responsive:true,
+        plugins:{legend:{position:'top', labels:{color:'white'}}},
+        scales:{
+            y:{beginAtZero:true,max:50,title:{display:true,text:'Percentage (%)',color:'white'}},
+            x:{title:{display:true,text:'Year',color:'white'}}
+        }
+    }
+});
+
+// 4. Literacy Rate
+new Chart(document.getElementById('literacyChart').getContext('2d'),{
+    type:'bar',
+    data:{
+        labels:['2010','2013','2016','2019','2023'],
+        datasets:[
+            {label:'Male', data:[82,84,86,88,90], backgroundColor:'#6ae3ff'},
+            {label:'Female', data:[65,70,74,78,82], backgroundColor:'#ff7ad9'}
+        ]
+    },
+    options:{
+        responsive:true,
+        plugins:{legend:{position:'top'}},
+        scales:{
+            y:{beginAtZero:true,max:100,title:{display:true,text:'Literacy Rate (%)'}},
+            x:{title:{display:true,text:'Year'}}
+        }
+    }
+});
+
+// 5. STEM Participation
+new Chart(document.getElementById('stemChart').getContext('2d'),{
+    type:'line',
+    data:{
+        labels:['2016','2017','2018','2019','2020','2021','2022','2023'],
+        datasets:[
+            {label:'Boys', data:[60,62,64,65,66,68,70,72], borderColor:'#6ae3ff', backgroundColor:'#6ae3ff', tension:0.3, fill:false, pointBackgroundColor:'#6ae3ff'},
+            {label:'Girls', data:[35,38,40,42,45,48,50,55], borderColor:'#ff7ad9', backgroundColor:'#ff7ad9', tension:0.3, fill:false, pointBackgroundColor:'#ff7ad9'}
+        ]
+    },
+    options:{
+        responsive:true,
+        plugins:{legend:{position:'top', labels:{color:'white'}}},
+        scales:{
+            y:{beginAtZero:true,max:100,title:{display:true,text:'Participation (%)',color:'white'}},
+            x:{title:{display:true,text:'Year',color:'white'}}
+        }
+    }
+});
+
+
+</script>
+</body>
+</html>

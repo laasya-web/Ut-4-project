@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equality & Inclusion Quiz Race</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1225;
+  --card:#171a3a;
+  --accent:#6ae3ff;
+  --accent2:#ff7ad9;
+  --highlight:#ffd700;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#0f1225,#1b1f4a);
+  color:white;
+  min-height:100vh;
+}
+header{text-align:center;padding:30px 20px;}
+header h1{font-size:2.5rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;color:transparent;animation: glow 2s ease-in-out infinite alternate;}
+@keyframes glow{0%{text-shadow:0 0 10px var(--accent);}50%{text-shadow:0 0 30px var(--accent2);}100%{text-shadow:0 0 10px var(--accent);}}
+main{max-width:900px;margin:auto;padding:20px;display:flex;flex-direction:column;gap:20px;}
+.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:all .3s ease;position:relative;}
+.card:hover{transform:translateY(-5px) scale(1.01);}
+.card h2{font-size:1.8rem;color:var(--accent);}
+.card p{font-size:1rem;margin:8px 0;}
+button{background:var(--accent2);border:none;color:#fff;padding:10px 20px;margin:5px;border-radius:12px;cursor:pointer;font-weight:600;transition:0.3s;}
+button:hover{background:var(--accent);}
+#track{position:relative;height:100px;background:#222;border-radius:20px;overflow:hidden;margin-top:20px;}
+#car{position:absolute;bottom:0;left:0;font-size:2rem;transition:left 0.8s ease;}
+#leaderboard{background:var(--card); padding:15px; border-radius:15px; max-height:250px; overflow-y:auto;}
+.highlight{background:var(--highlight);color:#000;padding:8px 12px;border-radius:12px;display:inline-block;margin-top:10px;font-weight:700;animation: pulse 2s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+</style>
+</head>
+<body>
+<header>
+<h1>🏁 Equality & Inclusion Quiz Race</h1>
+<p>Answer questions and watch your car move to victory!</p>
+</header>
+<main>
+
+<!-- Start Card -->
+<div class="card" id="start-card">
+<h2>🎮 Start Game</h2>
+<p>Enter Parent & Child Name, pick an avatar, choose level.</p>
+<input type="text" id="parentName" placeholder="Parent Name" style="padding:8px;margin:5px;">
+<input type="text" id="childName" placeholder="Child Name" style="padding:8px;margin:5px;"><br>
+<label>Pick Avatar:</label>
+<select id="avatarSelect">
+<option value="🦄">🦄 Unicorn</option>
+<option value="🐱">🐱 Cat</option>
+<option value="🐶">🐶 Dog</option>
+<option value="🦋">🦋Butterfly</option>
+</select><br>
+<label>Difficulty:</label>
+<select id="levelSelect">
+<option value="easy">Easy</option>
+<option value="medium">Medium</option>
+<option value="hard">Hard</option>
+</select><br><br>
+<button onclick="startGame()">Start Quiz</button>
+</div>
+
+<!-- Quiz Card -->
+<div class="card" id="question-card" style="display:none;">
+<h2 id="avatarName"></h2>
+<div id="track"><div id="car">🏎️</div></div>
+<div id="question-box"></div>
+<div id="answers"></div>
+<p id="feedback"></p>
+</div>
+
+<!-- Leaderboard Card -->
+<div class="card">
+<h2>🏆 Leaderboard</h2>
+<div id="leaderboard"></div>
+<button onclick="clearEntry()">Remove Entry (Password Required)</button>
+</div>
+
+<!-- Sounds -->
+<audio id="correctSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+<audio id="wrongSound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+<audio id="winSound" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3"></audio>
+
+<script>
+// Quiz Questions (GP case studies + Math graph info)
+let questions = [
+  {q:"In India, girls’ enrollment in primary school improved from 85% to 97% by 2023. What does this indicate?", a:["Enrollment decreasing","Gender equality improving","No change"], correct:1},
+  {q:"Which tech helps students in rural areas access education?", a:["Online learning platforms","Only city schools","Nothing"], correct:0},
+  {q:"STEM participation for girls rose from 35% to 55%. What does this show?", a:["Fewer girls join STEM","More girls join STEM","No effect"], correct:1},
+  {q:"Providing assistive devices helps:", a:["Disabled students","Only teachers","No one"], correct:0},
+  {q:"Inclusion means:", a:["Excluding some","Including everyone","Ignoring rules"], correct:1}
+];
+
+let score=0,currentQ=0,parentName="",childName="",avatar="",level="";
+const LB_KEY="quizLeaderboard";
+
+// Start Game
+function startGame(){
+  parentName=document.getElementById("parentName").value.trim();
+  childName=document.getElementById("childName").value.trim();
+  avatar=document.getElementById("avatarSelect").value;
+  level=document.getElementById("levelSelect").value;
+  if(!parentName||!childName){alert("Enter names!");return;}
+  document.getElementById("start-card").style.display="none";
+  document.getElementById("question-card").style.display="block";
+  document.getElementById("avatarName").textContent=`${avatar} ${childName} (${level.toUpperCase()})`;
+  score=0; currentQ=0;
+  document.getElementById("car").style.left="0px";
+  showQuestion();
+}
+
+// Show Question
+function showQuestion(){
+  if(currentQ>=questions.length){endGame(); return;}
+  const q=questions[currentQ];
+  document.getElementById("question-box").textContent=q.q;
+  const answersDiv=document.getElementById("answers");
+  answersDiv.innerHTML="";
+  q.a.forEach((ans,i)=>{
+    const btn=document.createElement("button");
+    btn.textContent=ans;
+    btn.onclick=()=>checkAnswer(i);
+    answersDiv.appendChild(btn);
+  });
+  document.getElementById("feedback").textContent="";
+}
+
+// Check Answer
+function checkAnswer(i){
+  const q=questions[currentQ];
+  if(i===q.correct){
+    score++;
+    document.getElementById("feedback").textContent="✅ Correct!";
+    document.getElementById("correctSound").play();
+    moveCar();
+  } else{
+    document.getElementById("feedback").textContent=`❌ Wrong! Answer: ${q.a[q.correct]}`;
+    document.getElementById("wrongSound").play();
+  }
+  currentQ++;
+  setTimeout(showQuestion,1200);
+}
+
+// Move Car Smoothly
+function moveCar(){
+  const car=document.getElementById("car");
+  let trackWidth=document.getElementById("track").offsetWidth-50;
+  let newLeft = (score/questions.length)*trackWidth;
+  car.style.left=newLeft+"px";
+}
+
+// End Game
+function endGame(){
+  document.getElementById("feedback").textContent="🎉 Quiz Finished!";
+  document.getElementById("winSound").play();
+  submitScore();
+}
+
+// Leaderboard Functions
+function submitScore(){
+  let lb=JSON.parse(localStorage.getItem(LB_KEY))||[];
+  const existingIndex=lb.findIndex(e=>e.parentName===parentName && e.childName===childName);
+  if(existingIndex>=0){
+    if(score>lb[existingIndex].score) lb[existingIndex].score=score;
+  } else lb.push({parentName, childName, score, avatar});
+  localStorage.setItem(LB_KEY,JSON.stringify(lb));
+  displayLeaderboard();
+}
+
+function displayLeaderboard(){
+  let lb=JSON.parse(localStorage.getItem(LB_KEY))||[];
+  lb.sort((a,b)=>b.score-a.score);
+  const div=document.getElementById("leaderboard");
+  div.innerHTML="";
+  lb.forEach((entry,index)=>{
+    const p=document.createElement("p");
+    p.textContent=`${index+1}. ${entry.avatar} ${entry.childName} (${entry.parentName}) - ${entry.score} pts`;
+    div.appendChild(p);
+  });
+}
+
+// Remove Entry with Password
+function clearEntry(){
+  const password=prompt("Enter password to remove an entry:");
+  if(password!=="laasya9"){alert("Incorrect password!"); return;}
+  const pName=prompt("Enter parent name to remove:");
+  const cName=prompt("Enter child's name to remove:");
+  let lb=JSON.parse(localStorage.getItem(LB_KEY))||[];
+  lb=lb.filter(e=>!(e.parentName===pName && e.childName===cName));
+  localStorage.setItem(LB_KEY,JSON.stringify(lb));
+  displayLeaderboard();
+}
+
+window.addEventListener("load", displayLeaderboard);
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Subject Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  padding:60px 20px;
+  font-family:Arial, sans-serif;
+
+}
+
+/* 🔙 BACK BUTTON */
+#backBtn{
+  position:fixed;
+  top:20px;
+  left:20px;
+  padding:14px 22px;
+  font-size:16px;
+  font-weight:bold;
+  border:none;
+  border-radius:40px;
+  color:white;
+  background:linear-gradient(135deg,#1e88e5,#8e24aa);
+  box-shadow:0 10px 25px rgba(0,0,0,0.35);
+  cursor:pointer;
+  transition:0.3s;
+  z-index:9999;
+}
+
+#backBtn:hover{
+  transform:scale(1.08);
+}
+
+/* DEMO CONTENT */
+.content{
+  max-width:800px;
+  margin:auto;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔙 BACK BUTTON -->
+<button id="backBtn" onclick="goBack()">⬅ Back</button>
+
+
+
+<script>
+function goBack(){
+  window.history.back();
+}
+</script>
+
+</body>
+</html>
+
+</script>
+</body>
+</html>
+
+
+
